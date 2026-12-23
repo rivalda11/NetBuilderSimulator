@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a64509a8c9b53e44a46fb2ea47fd396, type: 3}
+  m_Name: Level 03 Star
+  m_EditorClassIdentifier: Assembly-CSharp::NetBuilder.Data.LevelDefinition
+  number: 3
+  title: Star
+  heading: TOPOLOGI STAR
+  room: PERPUSTAKAAN
+  topology: 2
+  prebuilt: 0
+  editableIp: 0
+  network: 
+  brief: Hubungkan setiap PC langsung ke satu Switch pusat.
+  concept: Switch pusat, manajemen, single point of failure
+  board: "<b>Cara kerja:</b> semua PC ke <b>switch pusat</b>; switch meneruskan data hanya ke PC tujuan.\n\n<color=#15803D><b>+ Kelebihan:</b></color> Satu kabel putus hanya memutus satu PC; mudah dikelola\n<color=#B91C1C><b>\u2212 Kekurangan:</b></color> Switch rusak = semua PC terputus (single point of failure)\n\n<color=#1D4ED8><b>Misi:</b></color> 3 PC langsung ke 1 switch"
+  material: "<b>Apa itu?</b>\nSemua komputer tersambung langsung ke <b>satu perangkat pusat</b>, yaitu <b>switch</b>.\n\n<b>Cara kerja</b>\nSwitch menerima data dari satu port lalu meneruskannya <b>hanya ke port PC tujuan</b>, sehingga jaringan tetap lancar. Ini topologi yang paling banyak dipakai di lab sekolah dan kantor.\n\n<b>Kelebihan</b>\n\u2022 Satu kabel putus hanya memutus satu PC\n\u2022 Mudah menambah atau melepas PC\n\u2022 Kerusakan mudah dilacak\n\n<b>Kekurangan</b>\n\u2022 Switch rusak = semua PC terputus (<i>single point of failure</i>)\n\u2022 Butuh kabel lebih banyak daripada Bus"
+  summary: 'Star memusatkan semua PC ke switch: mudah dikelola, tetapi switch menjadi satu titik kegagalan.'
+  diagram:
+  - pc1-sw1
+  - pc2-sw1
+  - pc3-sw1
+  budget: 1500000
+  cableQuota: 120
+  cables: 3
+  faultRequired: 0
+  slots:
+  - id: pc1
+    type: 0
+    label: PC 1
+    ports: 1
+    ip: 192.168.1.2
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: -1.4, y: -0.3}
+  - id: pc2
+    type: 0
+    label: PC 2
+    ports: 1
+    ip: 192.168.1.3
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 0, y: -0.3}
+  - id: pc3
+    type: 0
+    label: PC 3
+    ports: 1
+    ip: 192.168.1.4
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 1.4, y: -0.3}
+  - id: sw1
+    type: 1
+    label: SWITCH
+    ports: 8
+    ip: 192.168.1.1
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 0, y: 0.35}
+  terminatorSlots: []

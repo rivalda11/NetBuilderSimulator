@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a64509a8c9b53e44a46fb2ea47fd396, type: 3}
+  m_Name: Level 08 Subnetting
+  m_EditorClassIdentifier: Assembly-CSharp::NetBuilder.Data.LevelDefinition
+  number: 8
+  title: Subnetting
+  heading: SUBNETTING
+  room: LAB GEDUNG BARU
+  topology: 2
+  prebuilt: 1
+  editableIp: 1
+  network: 
+  brief: Blok 192.168.30.0/24 dibagi dua subnet /25. Atur interface router, lalu perbaiki PC yang mask atau IP-nya tidak sesuai subnet, sampai semua PC saling ping.
+  concept: Subnet mask /25, alamat jaringan & broadcast, rentang host, membagi satu blok menjadi beberapa subnet
+  board: "Blok <b>192.168.30.0/24</b> dibagi 2 dengan mask <b>255.255.255.128 (/25)</b>.\n\n<color=#2563EB><b>Jaringan A (biru)</b></color> .0/25 \xB7 host .1\u2013.126 \xB7 gateway .1\n<color=#EA580C><b>Jaringan B (oranye)</b></color> .128/25 \xB7 host .129\u2013.254 \xB7 gateway .129\n<color=#B91C1C><b>Dilarang untuk PC:</b></color> .0, .127, .128, .255\n\n<color=#1D4ED8><b>Misi:</b></color> router & semua PC sesuai subnet, saling ping"
+  material: "<b>Kenapa subnetting?</b>\nSatu blok alamat dibagi menjadi beberapa jaringan kecil (<b>subnet</b>), misalnya satu per ruangan. Tiap subnet terpisah dan dihubungkan router.\n\n<b>Membagi /24 menjadi dua /25</b>\nMask <b>255.255.255.128</b> (/25) meminjam 1 bit host, sehingga angka terakhir dibagi per <b>128</b> alamat:\n\u2022 Subnet A: 192.168.30.<b>0</b> \u2013 .127 \u2192 host <b>.1 \u2013 .126</b>\n\u2022 Subnet B: 192.168.30.<b>128</b> \u2013 .255 \u2192 host <b>.129 \u2013 .254</b>\n\n<b>Alamat terlarang untuk PC</b>\nAlamat pertama tiap subnet = alamat jaringan (.0 dan .128), alamat terakhir = broadcast (.127 dan .255). Gateway biasanya host pertama: <b>.1</b> dan <b>.129</b>.\n\n<b>Syarat ping lancar</b>\nSemua perangkat dalam satu subnet memakai <b>mask yang sama</b> (/25) dan IP di <b>rentang subnetnya sendiri</b>. PC dengan mask /24 mengira seluruh .0\u2013.255 satu jaringan, jadi tidak memakai gateway."
+  summary: Subnetting membagi satu blok IP menjadi beberapa jaringan; setiap perangkat harus memakai mask yang sama dan IP di rentang subnet tempat kabelnya tersambung.
+  diagram:
+  - pc1-swA
+  - pc2-swA
+  - swA-r1
+  - r1-swB
+  - swB-pc3
+  - swB-pc4
+  budget: 1500000
+  cableQuota: 120
+  cables: 6
+  faultRequired: 0
+  slots:
+  - id: pc1
+    type: 0
+    label: PC 1
+    ports: 1
+    ip: 192.168.30.10
+    mask: 255.255.255.128
+    gateway: 192.168.30.1
+    interfaces: []
+    position: {x: -1.7, y: -0.3}
+  - id: pc2
+    type: 0
+    label: PC 2
+    ports: 1
+    ip: 192.168.30.20
+    mask: 255.255.255.0
+    gateway: 192.168.30.1
+    interfaces: []
+    position: {x: -0.8, y: -0.3}
+  - id: pc3
+    type: 0
+    label: PC 3
+    ports: 1
+    ip: 192.168.30.140
+    mask: 255.255.255.128
+    gateway: 192.168.30.129
+    interfaces: []
+    position: {x: 0.8, y: -0.3}
+  - id: pc4
+    type: 0
+    label: PC 4
+    ports: 1
+    ip: 192.168.30.100
+    mask: 255.255.255.128
+    gateway: 192.168.30.129
+    interfaces: []
+    position: {x: 1.7, y: -0.3}
+  - id: swA
+    type: 1
+    label: SWITCH A
+    ports: 8
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: -1.25, y: 0.35}
+  - id: swB
+    type: 1
+    label: SWITCH B
+    ports: 8
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 1.25, y: 0.35}
+  - id: r1
+    type: 3
+    label: ROUTER
+    ports: 2
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces:
+    - name: Gi0/0
+      neighbor: swA
+      ip: 
+      mask: 
+      network: 192.168.30.0/25
+    - name: Gi0/1
+      neighbor: swB
+      ip: 
+      mask: 
+      network: 192.168.30.128/25
+    position: {x: 0, y: 0.35}
+  terminatorSlots: []

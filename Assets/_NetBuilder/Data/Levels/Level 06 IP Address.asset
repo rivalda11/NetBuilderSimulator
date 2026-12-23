@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a64509a8c9b53e44a46fb2ea47fd396, type: 3}
+  m_Name: Level 06 IP Address
+  m_EditorClassIdentifier: Assembly-CSharp::NetBuilder.Data.LevelDefinition
+  number: 6
+  title: IP Address
+  heading: IP ADDRESS & SUBNET MASK
+  room: LAB ANBK A
+  topology: 2
+  prebuilt: 1
+  editableIp: 1
+  network: 192.168.10.0/24
+  brief: Jaringan lab ini 192.168.10.0/24. Atur IP PC 2, temukan dan perbaiki kesalahan PC 3, lalu pastikan semua PC bisa saling ping.
+  concept: IP address unik, subnet mask, alamat jaringan & broadcast, satu jaringan
+  board: "<b>IP address:</b> alamat unik tiap PC, 4 angka 0\u2013255 (contoh 192.168.10.5).\n<b>Subnet mask</b> 255.255.255.0 (/24): 3 angka pertama = <b>jaringan</b>, angka terakhir = <b>host</b>.\n\n<color=#15803D><b>Boleh:</b></color> host .1 \u2013 .254, setiap PC berbeda\n<color=#B91C1C><b>Dilarang:</b></color> .0 (alamat jaringan), .255 (broadcast), IP ganda\n\n<color=#1D4ED8><b>Misi:</b></color> semua PC di 192.168.10.0/24 dan saling ping"
+  material: "<b>IP address</b>\nAlamat unik setiap perangkat di jaringan: 32 bit yang ditulis sebagai <b>4 angka 0\u2013255</b> dipisah titik, contoh <b>192.168.10.5</b>. Dua perangkat tidak boleh memakai IP yang sama (<i>konflik IP</i>).\n\n<b>Subnet mask</b>\nMenandai bagian <b>jaringan</b> dan bagian <b>host</b>. 255.255.255.0 (ditulis juga <b>/24</b>) berarti 3 angka pertama = jaringan, angka terakhir = host. Jaringan 192.168.10.0/24 punya host .1 sampai .254.\n\n<b>Alamat terlarang untuk komputer</b>\n\u2022 <b>.0</b> = alamat jaringan (host semua 0)\n\u2022 <b>.255</b> = alamat broadcast (host semua 1)\n\n<b>Kapan dua PC bisa saling ping?</b>\n\u2022 Kabel/switch tersambung\n\u2022 IP unik\n\u2022 <b>Jaringan sama</b> dan subnet mask sama. PC di jaringan lain butuh <i>default gateway</i> (router), dipelajari di Lab 7."
+  summary: Komputer bisa berkomunikasi langsung jika IP-nya unik dan berada di jaringan yang sama dengan subnet mask yang sama.
+  diagram:
+  - pc1-sw1
+  - pc2-sw1
+  - pc3-sw1
+  budget: 1500000
+  cableQuota: 120
+  cables: 3
+  faultRequired: 0
+  slots:
+  - id: pc1
+    type: 0
+    label: PC 1
+    ports: 1
+    ip: 192.168.10.2
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: -1.4, y: -0.3}
+  - id: pc2
+    type: 0
+    label: PC 2
+    ports: 1
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 0, y: -0.3}
+  - id: pc3
+    type: 0
+    label: PC 3
+    ports: 1
+    ip: 192.168.20.4
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 1.4, y: -0.3}
+  - id: sw1
+    type: 1
+    label: SWITCH
+    ports: 8
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 0, y: 0.35}
+  terminatorSlots: []

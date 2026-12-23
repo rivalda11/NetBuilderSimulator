@@ -1,0 +1,10 @@
+Karakter Pak Arif
+- character-medium.fbx, idle.fbx: Kenney "Animated Characters Protagonists" 1.2 (CC0)
+  https://opengameart.org/content/animated-characters-2  ·  www.kenney.nl
+- pak-arif.png: turunan skin "criminal-masculine" dari paket yang sama, diubah untuk game ini
+  (kemeja batik kawung, celana gelap, sepatu hitam, alis ramah, kacamata, bekas luka dihapus).
+Lisensi CC0: bebas dipakai tanpa atribusi; kredit tetap dicantumkan sebagai penghargaan.
+
+Siswa ANBK & animasi jalan Pak Arif (paket Kenney yang sama, CC0):
+- character-feminine.fbx (siswi), character-medium.fbx (siswa), walk.fbx (Pak Arif berjalan di epilog)
+- seragam-putra.png / seragam-putri.png: turunan skin paket itu (wajah skater, badan diwarnai seragam putih-abu SMK).

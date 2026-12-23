@@ -1,0 +1,39 @@
+# Folder yang dibuat ulang otomatis oleh Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Scene cadangan otomatis saat Unity tertutup mendadak
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# Berkas IDE, dibuat ulang oleh Unity (berisi path komputer lokal)
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+
+# Hasil build dan paket
+*.zip
+*.apk
+*.aab
+*.unitypackage
+
+# Rahasia dan berkas sistem
+.env
+*.keystore
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Cache Python
+__pycache__/

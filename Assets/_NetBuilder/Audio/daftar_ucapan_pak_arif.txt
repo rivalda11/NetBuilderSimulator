@@ -1,0 +1,26 @@
+3995d674	Ah, akhirnya kamu datang! Saya Pak Arif, Kepala Lab TKJ. Kamu siswa TKJ, kan? Bapak butuh bantuanmu.
+b6ac211e	Ada delapan ruangan yang jaringannya harus dipulihkan, satu ruangan per hari. Setiap ruangan yang beres akan membuka ruangan berikutnya.
+ff0b5bc9	Mulai dari Lab Komputer Lama, pintu pertama di lorong. Baca papan tulis di tiap ruangan, dan tekan H kalau kamu bingung. Ingat, tiap ruangan punya batas waktu: selesaikan sebelum bel berbunyi!
+2a6be613	Luar biasa! Kamu memulihkan delapan ruangan: bus, ring, star, mesh, hybrid, IP address, router, sampai subnetting.
+ebf318ba	Sekolah bangga punya teknisi muda sepertimu. Ini untukmu.
+770bee5c	Oh iya, satu lagi! Kepala sekolah baru saja memberi kabar: seluruh sekolah akan dipasangi Wi-Fi.
+4265a34b	Kita perlu memasang access point, mengatur SSID, dan mengamankan jaringan nirkabelnya. Bapak harap kamu siap membantu lagi!
+7186c3f1	Ayo kita mulai! ANBK tinggal 7 hari lagi.
+7dbdbde1	Berikutnya LAB KOMPUTER LAMA (Ruang 1). Lab lama ini dulu memakai satu kabel backbone, tapi semua kabelnya dicabut saat renovasi. Pasang lagi topologi Bus lengkap dengan terminator agar 4 PC bisa dipakai latihan ANBK.
+05c737ed	Di dalam ruangan, baca papan tulis dulu. Daftar langkah ada di kanan atas, dan tekan H kalau butuh petunjuk. Selesaikan sebelum bel berbunyi supaya dapat bintang Tepat waktu.
+bb98369d	Kerja bagus! 1 dari 8 ruangan sudah pulih. ANBK tinggal 6 hari lagi.
+4271072d	Berikutnya RUANG GURU (Ruang 2). Guru-guru tidak bisa mengunggah soal ujian. Sambungkan 4 PC Ruang Guru menjadi lingkaran (Ring) sehingga setiap PC punya dua tetangga.
+c683af19	Kerja bagus! 2 dari 8 ruangan sudah pulih. ANBK tinggal 5 hari lagi.
+ec754f90	Berikutnya PERPUSTAKAAN (Ruang 3). Tiga PC katalog perpustakaan terputus. Hubungkan semuanya ke satu switch (Star) supaya mudah dirawat dan satu kabel putus tidak mengganggu PC lain.
+2a5e4f51	Kerja bagus! 3 dari 8 ruangan sudah pulih. ANBK tinggal 4 hari lagi.
+296c2141	Berikutnya RUANG SERVER (Ruang 4). Server ujian tidak boleh mati! Hubungkan 4 PC server saling-silang (Mesh) supaya jaringan tetap hidup walau satu kabel putus.
+67c5f5e5	Kerja bagus! 4 dari 8 ruangan sudah pulih. ANBK tinggal 3 hari lagi.
+d1860c6d	Berikutnya RUANG TATA USAHA (Ruang 5). Tata Usaha punya PC lama yang tersusun ring dan PC baru di switch. Gabungkan keduanya menjadi topologi Hybrid.
+23cf0f3d	Kerja bagus! 5 dari 8 ruangan sudah pulih. ANBK tinggal 2 hari lagi.
+d1ef893f	Berikutnya LAB ANBK A (Ruang 6). Kabel Lab ANBK A sudah tersambung, tapi PC belum bisa saling ping: ada IP yang kosong dan ada yang salah jaringan.
+1a334f31	Kerja bagus! 6 dari 8 ruangan sudah pulih. ANBK tinggal 1 hari lagi.
+75ae7186	Berikutnya LAB ANBK B (Ruang 7). Lab ANBK B terbagi dua jaringan yang dihubungkan router. Router belum dikonfigurasi dan ada default gateway yang salah.
+357cd746	Kerja bagus! 7 dari 8 ruangan sudah pulih. Hari ini ANBK dimulai! Ini ruangan terakhir, cepat!
+dab1051d	Berikutnya LAB GEDUNG BARU (Ruang 8). Gedung baru hanya mendapat satu blok 192.168.30.0/24, padahal ada dua kelompok PC. Bagi menjadi dua subnet /25 lalu perbaiki konfigurasinya.
+e8e574f4	Semua ruangan sudah ONLINE! Terima kasih, teknisi muda. ANBK pasti berjalan lancar.
+96472a70	Kalau mau berlatih lagi, semua ruangan tetap terbuka. Coba kejar skor yang lebih tinggi!

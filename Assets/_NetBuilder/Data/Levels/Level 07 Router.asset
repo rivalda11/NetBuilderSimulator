@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a64509a8c9b53e44a46fb2ea47fd396, type: 3}
+  m_Name: Level 07 Router
+  m_EditorClassIdentifier: Assembly-CSharp::NetBuilder.Data.LevelDefinition
+  number: 7
+  title: Router
+  heading: DEFAULT GATEWAY & ROUTER
+  room: LAB ANBK B
+  topology: 2
+  prebuilt: 1
+  editableIp: 1
+  network: 
+  brief: Atur IP kedua interface router, isi default gateway PC 1, dan perbaiki gateway PC 4 yang salah, sampai semua PC di kedua jaringan saling ping.
+  concept: Router, interface, default gateway, komunikasi antar-jaringan
+  board: "<b>Router</b> menghubungkan jaringan berbeda; tiap <b>interface</b> punya IP di jaringannya.\n<b>Default gateway</b> = IP interface router di jaringan PC itu sendiri.\n\n<color=#2563EB><b>Jaringan A (biru)</b></color> PC 1, PC 2 \xB7 192.168.10.0/24 \u2192 Gi0/0\n<color=#EA580C><b>Jaringan B (oranye)</b></color> PC 3, PC 4 \xB7 192.168.20.0/24 \u2192 Gi0/1\nGateway = host pertama jaringan itu (.1)\n\n<color=#1D4ED8><b>Misi:</b></color> atur router & gateway, semua PC saling ping"
+  material: "<b>Kenapa butuh router?</b>\nPC hanya bisa mengirim langsung ke PC di <b>jaringan yang sama</b>. Untuk menjangkau jaringan lain, paket diserahkan ke <b>router</b>, perangkat yang menghubungkan dua jaringan atau lebih.\n\n<b>Interface router</b>\nSetiap port router (misalnya <b>Gi0/0</b> dan <b>Gi0/1</b>) punya IP sendiri, dan setiap interface berada di <b>jaringan yang berbeda</b>. Di lab ini Gi0/0 tersambung ke Switch A = <b>Jaringan A</b> (biru, 192.168.10.0/24) dan Gi0/1 ke Switch B = <b>Jaringan B</b> (oranye, 192.168.20.0/24). Warna kabel dan alas di meja menunjukkan jaringannya.\n\n<b>Default gateway</b>\nAlamat yang dituju PC bila tujuan berada di luar jaringannya. Gateway harus <b>IP interface router di jaringan PC itu sendiri</b>: PC di 192.168.10.x memakai 192.168.10.1, PC di 192.168.20.x memakai 192.168.20.1.\n\n<b>Perjalanan ping PC 1 \u2192 PC 3</b>\n1. PC 1 melihat 192.168.20.2 di luar jaringannya, lalu mengirim ke gateway\n2. Router meneruskan paket lewat Gi0/1\n3. PC 3 membalas lewat gateway-nya sendiri\nSatu gateway salah saja sudah membuat ping gagal."
+  summary: Router menghubungkan jaringan yang berbeda; setiap PC butuh default gateway berupa IP interface router di jaringannya sendiri.
+  diagram:
+  - pc1-swA
+  - pc2-swA
+  - swA-r1
+  - r1-swB
+  - swB-pc3
+  - swB-pc4
+  budget: 1500000
+  cableQuota: 120
+  cables: 6
+  faultRequired: 0
+  slots:
+  - id: pc1
+    type: 0
+    label: PC 1
+    ports: 1
+    ip: 192.168.10.2
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: -1.7, y: -0.3}
+  - id: pc2
+    type: 0
+    label: PC 2
+    ports: 1
+    ip: 192.168.10.3
+    mask: 255.255.255.0
+    gateway: 192.168.10.1
+    interfaces: []
+    position: {x: -0.8, y: -0.3}
+  - id: pc3
+    type: 0
+    label: PC 3
+    ports: 1
+    ip: 192.168.20.2
+    mask: 255.255.255.0
+    gateway: 192.168.20.1
+    interfaces: []
+    position: {x: 0.8, y: -0.3}
+  - id: pc4
+    type: 0
+    label: PC 4
+    ports: 1
+    ip: 192.168.20.3
+    mask: 255.255.255.0
+    gateway: 192.168.10.1
+    interfaces: []
+    position: {x: 1.7, y: -0.3}
+  - id: swA
+    type: 1
+    label: SWITCH A
+    ports: 8
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: -1.25, y: 0.35}
+  - id: swB
+    type: 1
+    label: SWITCH B
+    ports: 8
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces: []
+    position: {x: 1.25, y: 0.35}
+  - id: r1
+    type: 3
+    label: ROUTER
+    ports: 2
+    ip: 
+    mask: 255.255.255.0
+    gateway: 
+    interfaces:
+    - name: Gi0/0
+      neighbor: swA
+      ip: 
+      mask: 255.255.255.0
+      network: 192.168.10.0/24
+    - name: Gi0/1
+      neighbor: swB
+      ip: 
+      mask: 255.255.255.0
+      network: 192.168.20.0/24
+    position: {x: 0, y: 0.35}
+  terminatorSlots: []

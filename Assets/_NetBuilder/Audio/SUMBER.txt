@@ -1,0 +1,13 @@
+Efek suara oleh Kenney (www.kenney.nl), lisensi CC0, diunduh dari opengameart.org:
+RPG Sound Pack, UI SFX Set, Interface Sounds, Jingle Sounds.
+Dengung ruangan dibuat lewat kode (Scripts/Audio/SoundSynth.cs); musik sintesis hanya cadangan bila file musik di bawah tidak ada.
+
+Musik (semua CC0, diunduh dari opengameart.org):
+- musik_menu_title_in_game.ogg  : "Upbeat Title Theme Loop"  https://opengameart.org/node/165344
+- musik_lab_shine_blitz.ogg     : "Shine Blitz" oleh zesona (Chris Murphy)  https://opengameart.org/content/shine-blitz
+- musik_tegang_empacotatron.ogg : "Empacotatron" (loop)  https://opengameart.org/node/180427
+Detak jam, bunyi peringatan, dan bel waktu habis dibuat lewat kode (Scripts/Audio/SoundSynth.cs).
+
+Suara Pak Arif (Resources/Suara Pak Arif/*.mp3): dibuat dengan Microsoft Edge neural TTS, suara "id-ID-ArdiNeural",
+lewat Tools/buat_suara_pak_arif.py (paket Python edge-tts). Nama file = sidik jari teks kalimat (Scripts/Audio/MentorVoice.cs).
+Jika dialog Pak Arif diubah: Unity > NetBuilder > Tulis Daftar Ucapan Pak Arif, lalu jalankan skrip itu lagi.
